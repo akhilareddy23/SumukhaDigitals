@@ -1,0 +1,14 @@
+const express = require('express');
+const router = express.Router();
+const { createOrder, createRazorpayOrder, verifyPayment, getMyOrders, getOrderById, getAllOrders, updateOrderStatus } = require('../controllers/orderController');
+const { protect, admin } = require('../middleware/auth');
+
+router.post('/', protect, createOrder);
+router.post('/razorpay', protect, createRazorpayOrder);
+router.post('/verify-payment', protect, verifyPayment);
+router.get('/my', protect, getMyOrders);
+router.get('/admin/all', protect, admin, getAllOrders);
+router.get('/:id', protect, getOrderById);
+router.put('/:id/status', protect, admin, updateOrderStatus);
+
+module.exports = router;
